@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lantern Keeper's Last Night — a point and click adventure</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="page">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brand-lamp" aria-hidden="true"></span>
+      <span id="brand-title">The Lantern Keeper's Last Night</span>
+    </div>
+    <div id="objective" title="What Wren is trying to do">
+      <span id="objective-text">Relight the great lamp</span>
+      <span id="objective-lamps">
+        <span class="obj-lamp" id="obj-wick" title="A fresh wick for the lamp">Wick</span>
+        <span class="obj-lamp" id="obj-oil" title="Oil for the lamp">Oil</span>
+        <span class="obj-lamp" id="obj-flame" title="A flame to light it with">Flame</span>
+      </span>
+    </div>
+    <nav id="top-buttons">
+      <button id="btn-hint" type="button" title="A nudge in the right direction (H)">Hint</button>
+      <button id="btn-hotspots" type="button" title="Show everything Wren can use (hold Tab)">Hotspots</button>
+      <button id="btn-sound" type="button" title="Sound on or off (M)">Sound: on</button>
+      <button id="btn-restart" type="button" title="Start the night over">Restart</button>
+    </nav>
+  </header>
+
+  <main id="stage-wrap">
+    <canvas id="stage" width="960" height="540" aria-label="The adventure scene. Click to walk, click things to use them."></canvas>
+    <div id="hover-label" hidden></div>
+    <div id="scene-name" hidden></div>
+
+    <section id="dialogue" hidden aria-live="polite">
+      <div id="dialogue-speaker"></div>
+      <p id="dialogue-text"></p>
+      <div id="dialogue-choices"></div>
+      <div id="dialogue-next" aria-hidden="true">click ▸</div>
+    </section>
+
+    <section id="title-screen">
+      <div id="title-card">
+        <p id="title-kicker">A point and click adventure in one stormy evening</p>
+        <h1>The Lantern Keeper's<br>Last Night</h1>
+        <p id="title-story">
+          The great lamp of Gullrock has gone dark, old Bram's hands shake too much
+          to mend it, and the mail boat is coming through the storm.
+          Tonight the light is yours, Wren.
+        </p>
+        <div id="title-buttons">
+          <button id="btn-begin" type="button">Begin the night</button>
+          <button id="btn-continue" type="button" hidden>Continue</button>
+        </div>
+        <p id="title-controls">
+          Click to walk · click a thing to use it · right-click to look closely<br>
+          Click an inventory object, then click where to use it · double-click to hurry
+        </p>
+      </div>
+    </section>
+
+    <section id="ending-screen" hidden>
+      <div id="ending-card">
+        <p id="ending-kicker">The light turns again</p>
+        <h2 id="ending-title">The mail boat finds the harbour</h2>
+        <p id="ending-story"></p>
+        <p id="ending-stats"></p>
+        <div id="ending-buttons">
+          <button id="btn-again" type="button">Play the night again</button>
+          <button id="btn-wander" type="button">Stay a while longer</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="inventory-bar">
+    <span id="inventory-caption">Wren's satchel</span>
+    <div id="inventory" role="list" aria-label="Inventory"></div>
+    <span id="selected-note"></span>
+  </footer>
+  <p id="foot-note">Hover to see what answers back · hold <kbd>Tab</kbd> to reveal hotspots · <kbd>H</kbd> hint · <kbd>M</kbd> mute · <kbd>Esc</kbd> put an object down</p>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
